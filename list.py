@@ -407,26 +407,27 @@ class StackLIFO:
         return self._list.to_list()
 
 
-print("DoublyLinkedList")
-dbl = DoublyLinkedList()
-for value in (23,4,6):
-    dbl.add_at_end(value)
-print("Head: ",dbl.to_list(),"Tail: ",dbl.to_list_reverse())
+if __name__ == "__main__":
+    print("DoublyLinkedList")
+    dbl = DoublyLinkedList()
+    for value in (23,4,6):
+        dbl.add_at_end(value)
+    print("Head: ",dbl.to_list(),"Tail: ",dbl.to_list_reverse())
 
-print("CircularDoublyLinkedList")
-cdb = CircularDoublyLinkedList()
-for value in (15,3,2):
-    cdb.add_at_end(value)
-print("Head: ",cdb.to_list(),"Tail: ",cdb.to_list_reverse(), "Find(99): ",cdb.find(99))
+    print("CircularDoublyLinkedList")
+    cdb = CircularDoublyLinkedList()
+    for value in (15,3,2):
+        cdb.add_at_end(value)
+    print("Head: ",cdb.to_list(),"Tail: ",cdb.to_list_reverse(), "Find(99): ",cdb.find(99))
 
-print("FIFO")
-qf = QueueFIFO()
-for value in (115,9,0):
-    qf.enqueue(value)
-print("Peek: ",qf.peek(), " Dequeue,",[qf.dequeue() for _ in range(4)])
+    print("FIFO")
+    qf = QueueFIFO()
+    for value in (115,9,0):
+        qf.enqueue(value)
+    print("Peek: ",qf.peek(), " Dequeue,",[qf.dequeue() for _ in range(4)])
 
-print("LIFO")
-sl = StackLIFO()
-for value in (300,1,27):
-    sl.push(value)
-print("Pop: ",[sl.pop() for _ in range(4)])
+    print("LIFO")
+    sl = StackLIFO()
+    for value in (300,1,27):
+        sl.push(value)
+    print("Pop: ",[sl.pop() for _ in range(4)])
