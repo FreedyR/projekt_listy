@@ -66,7 +66,7 @@ class SinglyLinkedList:
            if current.next_node.value == value:
                removed_value = current.next_node.value
                if current.next_node == self.tail:
-                   self.tail = current.next_node
+                   self.tail = current
                current.next_node = current.next_node.next_node
                self._size -=1
                return removed_value
@@ -366,22 +366,67 @@ class CircularDoublyLinkedList(DoublyLinkedList):
             list.append(current.value)
             current = current.previous_node
         return list
-class QueueFIFO(SinglyLinkedList):
-    pass
-class StackLIFO(SinglyLinkedList):
-    pass
 
-lista = CircularDoublyLinkedList()
-lista.add_at_beginning(5)
-lista.add_at_end(17)
-lista.add_at_beginning(3)
-print(lista.to_list())
-lista.add_at_end(6)
-lista.add_at_beginning(7)
-print(lista.find(99))
-print(lista.to_list())
-lista.remove_from_beginning()
-lista.remove_from_end()
-print(lista.to_list())
-lista.add_at_beginning(8)
-print(lista.to_list())
+class QueueFIFO:
+    def __init__(self):
+        self._list = SinglyLinkedList()
+
+    def enqueue(self, value):
+        return self._list.add_at_end(value)
+
+    def dequeue(self):
+        return self._list.remove_from_beginning()
+
+    def peek(self):
+        return self._list.head.value if self._list.head is not None else None
+
+    def count_elements(self):
+        return self._list.count_elements()
+
+    def to_list(self):
+        return self._list.to_list()
+
+class StackLIFO:
+
+    def __init__(self):
+        self._list = SinglyLinkedList()
+
+    def push(self, value):
+        self._list.add_at_beginning(value)
+
+    def pop(self):
+        return self._list.remove_from_beginning()
+
+    def peek(self):
+        return self._list.head.value if self._list.head is not None else None
+
+    def count_elements(self):
+        return self._list.count_elements()
+
+    def to_list(self):
+        return self._list.to_list()
+
+
+print("DoublyLinkedList")
+dbl = DoublyLinkedList()
+for value in (23,4,6):
+    dbl.add_at_end(value)
+print("Head: ",dbl.to_list(),"Tail: ",dbl.to_list_reverse())
+
+print("CircularDoublyLinkedList")
+cdb = CircularDoublyLinkedList()
+for value in (15,3,2):
+    cdb.add_at_end(value)
+print("Head: ",cdb.to_list(),"Tail: ",cdb.to_list_reverse(), "Find(99): ",cdb.find(99))
+
+print("FIFO")
+qf = QueueFIFO()
+for value in (115,9,0):
+    qf.enqueue(value)
+print("Peek: ",qf.peek(), " Dequeue,",[qf.dequeue() for _ in range(4)])
+
+print("LIFO")
+sl = StackLIFO()
+for value in (300,1,27):
+    sl.push(value)
+print("Pop: ",[sl.pop() for _ in range(4)])
