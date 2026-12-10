@@ -4,20 +4,18 @@
 # UWAGA (wymóg projektu): ten plik - wygląd i obsługa okna - został
 # przygotowany z pomocą narzędzia sztucznej inteligencji (asystent AI).
 # Klasy struktur danych (Node, listy, QueueFIFO, StackLIFO) znajdują się
-# w pliku list.py i zostały napisane samodzielnie. GUI nie zawiera własnej
+# w katalogu Classes i zostały napisane samodzielnie. GUI nie zawiera własnej
 # implementacji algorytmów - każdy przycisk wywołuje metodę klasy struktury.
 # ---------------------------------------------------------------------------
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from list import (
-    SinglyLinkedList,
-    DoublyLinkedList,
-    CircularSinglyLinkedList,
-    CircularDoublyLinkedList,
-    QueueFIFO,
-    StackLIFO,
-)
+from Classes.Lists.SinglyLinkedList import SinglyLinkedList
+from Classes.Lists.DoublyLinkedList import DoublyLinkedList
+from Classes.CircularLists.CircularSinglyLinkedList import CircularSinglyLinkedList
+from Classes.CircularLists.CircularDoublyLinkedList import CircularDoublyLinkedList
+from Classes.QueueFIFO import QueueFIFO
+from Classes.StackLIFO import StackLIFO
 
 # Wymiary rysunku
 NODE_W = 64          # szerokość prostokąta węzła
