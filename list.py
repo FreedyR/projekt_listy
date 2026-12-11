@@ -12,13 +12,13 @@ if __name__ == "__main__":
 
     print("CircularDoublyLinkedList")
     cdb = CircularDoublyLinkedList()
-    for value in (15,3,2):
+    for value in (23,4,6):
         cdb.add_at_end(value)
     print("Head: ",cdb.to_list(),"Tail: ",cdb.to_list_reverse(), "Find(99): ",cdb.find(99))
 
     print("FIFO")
     qf = QueueFIFO()
-    for value in (115,9,0):
+    for value in (300,1,27):
         qf.enqueue(value)
     print("Peek: ",qf.peek(), " Dequeue,",[qf.dequeue() for _ in range(4)])
 
