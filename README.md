@@ -85,8 +85,7 @@ python list.py
 
 ### Zrzuty ekranu
 
-<!-- [DO UZUPEŁNIENIA: Dodaj zrzuty ekranu działania aplikacji, np. do katalogu docs/ lub screenshots/] -->
-<!-- ![Widok główny aplikacji](screenshots/main.png) -->
+![Widok główny aplikacji](screenshot/main.png) 
 
 ---
 
@@ -94,8 +93,9 @@ python list.py
 
 Przypadki brzegowe:
 - operacje na pustej strukturze (`remove_*`, `dequeue`, `pop`, `peek`, `find`)
-- dodawanie i usuwanie jedynego elementu (`head == tail`)
-- poprawność powiązań cyklicznych w `CircularSinglyLinkedList` i `CircularDoublyLinkedList`
+- dodawanie elementu na początek 
+- poprawność funkjci find w `CircularDoublyLinkedList`
+#
 - walidacja niepoprawnego wpisu w GUI
 
 ---
